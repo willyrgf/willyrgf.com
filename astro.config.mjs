@@ -7,7 +7,7 @@ export default defineConfig({
   site: siteConfig.url,
   base: '/',
   output: 'static',
-  trailingSlash: 'always',
+  trailingSlash: 'ignore',
   i18n: {
     defaultLocale,
     locales: [...locales],

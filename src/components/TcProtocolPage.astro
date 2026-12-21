@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { getMessages, localizedPath, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const title = 'Tokenize Compute Protocol';
+const portuguese = locale === 'pt-br';
+const description = portuguese
+  ? 'O whitepaper:'
+  : 'The whitepaper:';
+---
+
+<Base {locale} {title} {description}>
+  <article class="prose">
+    <h1 lang="en">{title}</h1>
+    <p>{description}</p>
+    <ul>
+      <li>
+        <a href="/research/tc-whitepaper.pdf" type="application/pdf" hreflang="en"
+          data-goatcounter-click="tc-protocol-pdf" data-goatcounter-title="Tokenize Compute Protocol (PDF)">
+          {portuguese ? 'PDF para humanos' : 'PDF for humans'}
+        </a>
+      </li>
+      <li>
+        <a href="/research/tc-whitepaper.md" type="text/markdown" hreflang="en"
+          data-goatcounter-click="tc-protocol-markdown" data-goatcounter-title="Tokenize Compute Protocol (Markdown)">
+          {portuguese ? 'Markdown para LLMs' : 'Markdown for LLMs'}
+        </a>
+      </li>
+    </ul>
+  </article>
+  <!--<p class="back-link"><a href={localizedPath(locale, 'research')}>{getMessages(locale).allResearch}</a></p>-->
+</Base>

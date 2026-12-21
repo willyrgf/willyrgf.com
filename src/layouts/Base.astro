@@ -22,8 +22,8 @@ const {
 const locale = resolveLocale(requestedLocale ?? Astro.currentLocale);
 const ui = getMessages(locale);
 const pageTitle = title ? `${title} · ${siteConfig.title}` : siteConfig.title;
-const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const pagePath = unlocalizedPath(Astro.url.pathname);
+const canonical = new URL(canonicalPath ?? localizedPath(locale, pagePath), Astro.site);
 const otherLocale = locale === 'en' ? 'pt-br' : 'en';
 const aboutUrl = localizedPath(locale, 'about');
 const rssPath = `${localizedPath(locale)}rss.xml`;
@@ -52,7 +52,7 @@ const rssPath = `${localizedPath(locale)}rss.xml`;
     <header class="site-header">
       <a class="site-name" href={localizedPath(locale)} lang="en">{siteConfig.title}</a>
       <nav class="site-nav" aria-label={ui.navigation}>
-        <a href={aboutUrl} aria-current={Astro.url.pathname === aboutUrl ? 'page' : undefined}>{ui.about}</a>
+        <a href={aboutUrl} aria-current={pagePath === 'about' ? 'page' : undefined}>{ui.about}</a>
         <a href={rssPath} aria-label={ui.rssFeed}>RSS</a>
         <a href={localizedPath(otherLocale, pagePath)} lang={languageTags[otherLocale]} hreflang={languageTags[otherLocale]} data-language={otherLocale} aria-label={ui.switchLanguage}>{otherLocale === 'en' ? 'EN' : 'PT-BR'}</a>
       </nav>

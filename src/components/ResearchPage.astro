@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { getMessages, languageTags, localizedPath, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const ui = getMessages(locale);
+const date = '2026-12-12';
+const dateFormat = new Intl.DateTimeFormat(languageTags[locale], {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+});
+---
+
+<Base {locale} title={ui.research}>
+  <h1>{ui.research}</h1>
+  <ul class="post-list">
+    <li>
+      <time datetime={date}>{dateFormat.format(new Date(date))}</time>
+      <h2 lang="en"><a href={localizedPath(locale, 'research/tc-protocol')}>Tokenize Compute Protocol</a></h2>
+      <p>{locale === 'pt-br' ? 'Um mercado de horas de GPU pré-pagas.' : 'A market for prepaid GPU time.'}</p>
+    </li>
+  </ul>
+</Base>
+
+<style>
+  h1 { margin-bottom: 0; }
+</style>
